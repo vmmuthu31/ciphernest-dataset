@@ -118,6 +118,5 @@ Or use the machine-readable [CITATION.cff](CITATION.cff).
 - **Code** (evaluation scripts): MIT License
 - **Datasets** (D1 OWASP labels): Apache 2.0 (inherited from OWASP Benchmark Project)
 - **Datasets** (D2, D3 synthetic): CC BY 4.0
-- **Paper**: All rights reserved (submitted manuscript)
 
 See [LICENSE](LICENSE) for details.
