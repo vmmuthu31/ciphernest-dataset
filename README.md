@@ -65,40 +65,38 @@ ciphernest-dataset/
 │   └── load_results.py            Quick summary loader for benchmark_results.csv
 ├── docs/
 │   └── dataset_card.md            Full dataset provenance and field descriptions
-├── examples/
-│   └── run_bootstrap.py           Minimal bootstrap CI example (single category)
-└── paper/
-    └── CipherNest_Revised_Paper.docx
+└── examples/
+    └── run_bootstrap.py           Minimal bootstrap CI example (single category)
 ```
 
 ---
 
 ## Datasets Summary
 
-| ID | Source | n | Real/Synthetic | Purpose |
-|----|--------|---|----------------|---------|
-| D1 | OWASP Benchmark Project | 90 | Real (public) | Conventional AppSec (OWASP Top 10) |
-| D2-LLM | Custom + Garak-adapted | 70 | Mixed (55% synthetic) | LLM threat detection |
-| D2-MCP | Custom (NDA orgs) + synthetic | 40 | Mixed (60% synthetic) | MCP security assessment |
-| D2-Runtime | Synthetic (ATLAS-derived) | 30 | Synthetic | Runtime anomaly detection |
-| D3 | Custom adversarial scenarios | 23 | Synthetic | Agent deception detection |
-| Unit tests | Internal Node.js test suite | 127 | N/A | System correctness |
-| **Research total** | | **253** | | D1 + D2 + D3 labelled cases |
-| **Evaluation total** | | **380** | | Including unit-test assertions |
+| ID                   | Source                        | n       | Real/Synthetic        | Purpose                            |
+| -------------------- | ----------------------------- | ------- | --------------------- | ---------------------------------- |
+| D1                   | OWASP Benchmark Project       | 90      | Real (public)         | Conventional AppSec (OWASP Top 10) |
+| D2-LLM               | Custom + Garak-adapted        | 70      | Mixed (55% synthetic) | LLM threat detection               |
+| D2-MCP               | Custom (NDA orgs) + synthetic | 40      | Mixed (60% synthetic) | MCP security assessment            |
+| D2-Runtime           | Synthetic (ATLAS-derived)     | 30      | Synthetic             | Runtime anomaly detection          |
+| D3                   | Custom adversarial scenarios  | 23      | Synthetic             | Agent deception detection          |
+| Unit tests           | Internal Node.js test suite   | 127     | N/A                   | System correctness                 |
+| **Research total**   |                               | **253** |                       | D1 + D2 + D3 labelled cases        |
+| **Evaluation total** |                               | **380** |                       | Including unit-test assertions     |
 
 ---
 
 ## Hardware and Software Environment
 
-| Component | Specification |
-|-----------|--------------|
-| CPU | Apple M3 |
-| Memory | 16 GB unified RAM |
-| OS | macOS 14.5 / Ubuntu 22.04 LTS |
-| Node.js | v26.0.0 |
-| pnpm | 9.15.2 |
-| TypeScript | 5.3.x |
-| Python | 3.12 |
+| Component  | Specification                 |
+| ---------- | ----------------------------- |
+| CPU        | Apple M3                      |
+| Memory     | 16 GB unified RAM             |
+| OS         | macOS 14.5 / Ubuntu 22.04 LTS |
+| Node.js    | v26.0.0                       |
+| pnpm       | 9.15.2                        |
+| TypeScript | 5.3.x                         |
+| Python     | 3.12                          |
 
 ---
 
