@@ -5,12 +5,6 @@
 > benchmark results, and statistical analysis code. The production
 > CipherNest platform is proprietary software and is **not** included.
 
-This repository accompanies the research paper:
-
-> **CipherNest: An AI-Native Application Security Platform for Securing Agentic Applications and MCP Ecosystems**
-> M. Vairamuthu, Lin Eby Chandra J
-> Department of Computer Science and Engineering, Jaya Engineering College, Tamil Nadu, India
-
 ---
 
 ## Quick Start
