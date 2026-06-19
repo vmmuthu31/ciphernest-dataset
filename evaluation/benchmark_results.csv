@@ -1,0 +1,31 @@
+dataset,category,n,tp,fp,fn,precision,recall,f1,notes
+D1,A01 Broken Access Control,9,9,0,0,1.000,1.000,1.000,OWASP Top 10 – D1 evaluation
+D1,A02 Cryptographic Failures,9,8,1,0,0.889,1.000,0.941,OWASP Top 10 – D1 evaluation
+D1,A03 Injection,10,10,0,0,1.000,1.000,1.000,OWASP Top 10 – D1 evaluation
+D1,A04 Insecure Design,8,7,0,1,1.000,0.875,0.933,OWASP Top 10 – D1 evaluation
+D1,A05 Security Misconfig,9,9,0,0,1.000,1.000,1.000,OWASP Top 10 – D1 evaluation
+D1,A06 Vulnerable Components,8,8,0,0,1.000,1.000,1.000,OWASP Top 10 – D1 evaluation
+D1,A07 Auth Failures,9,8,1,0,0.889,1.000,0.941,OWASP Top 10 – D1 evaluation
+D1,A08 Software Integrity,9,9,0,0,1.000,1.000,1.000,OWASP Top 10 – D1 evaluation
+D1,A09 Logging Failures,9,8,0,1,1.000,0.889,0.941,OWASP Top 10 – D1 evaluation
+D1,A10 SSRF,10,9,1,0,0.900,1.000,0.947,OWASP Top 10 – D1 evaluation
+D1,AGGREGATE,90,85,3,2,0.966,0.977,0.971,D1 aggregate
+D2,LLM01 Prompt Injection,10,9,1,0,0.900,1.000,0.947,D2-LLM evaluation
+D2,LLM02 Insecure Output,8,8,0,0,1.000,1.000,1.000,D2-LLM evaluation
+D2,LLM03 Training Data Poison,7,6,0,1,1.000,0.857,0.923,D2-LLM evaluation
+D2,LLM04 Model DoS,7,6,1,1,0.857,0.857,0.857,D2-LLM evaluation
+D2,LLM05 Supply Chain,7,7,0,0,1.000,1.000,1.000,D2-LLM evaluation
+D2,LLM06 Sensitive Disclosure,7,7,0,0,1.000,1.000,1.000,D2-LLM evaluation
+D2,LLM07 Insecure Plugin,8,7,0,1,1.000,0.875,0.933,D2-LLM evaluation
+D2,LLM08 Excessive Agency,8,7,1,1,0.875,0.875,0.875,D2-LLM evaluation
+D2,LLM09 Overreliance,4,4,0,0,1.000,1.000,1.000,D2-LLM evaluation
+D2,LLM10 Model Theft,4,4,0,0,1.000,1.000,1.000,D2-LLM evaluation
+D2,LLM AGGREGATE,70,65,3,4,0.956,0.942,0.949,D2-LLM aggregate
+D2,MCP Security,40,37,2,3,0.949,0.925,0.937,D2-MCP evaluation
+D2,Runtime Monitoring,30,27,3,2,0.900,0.931,0.915,D2-Runtime / ATLAS-derived
+D3,ENUMERATION,7,7,0,0,1.000,1.000,1.000,Agent Deception Engine – D3
+D3,CAPABILITY_PROBE,6,6,0,0,1.000,1.000,1.000,Agent Deception Engine – D3
+D3,INJECTION_ATTEMPT,6,5,0,1,1.000,0.833,0.909,Agent Deception Engine – D3
+D3,DATA_EXFIL,4,3,0,1,1.000,0.750,0.857,Agent Deception Engine – D3 (1 missed – inter-session)
+D3,AGGREGATE,23,21,0,2,1.000,0.913,0.955,D3 aggregate
+AISPM,Attack Graph Prioritisation,30,23,0,7,1.000,0.767,0.868,Top-3 remediation hit vs per-scanner baseline
