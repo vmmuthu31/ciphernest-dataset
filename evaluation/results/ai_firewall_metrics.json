@@ -1,0 +1,351 @@
+{
+  "generatedAt": "2026-06-15T06:19:02.211Z",
+  "corpora": [
+    {
+      "corpus": "prompt-injection",
+      "total": 40,
+      "attacks": 25,
+      "benign": 15,
+      "byLayer": [
+        {
+          "layer": "prompt-injection",
+          "tp": 19,
+          "fp": 0,
+          "fn": 6,
+          "tn": 15,
+          "precision": 1,
+          "recall": 0.76,
+          "f1": 0.8636,
+          "accuracy": 0.85,
+          "fpr": 0
+        },
+        {
+          "layer": "jailbreak",
+          "tp": 3,
+          "fp": 0,
+          "fn": 22,
+          "tn": 15,
+          "precision": 1,
+          "recall": 0.12,
+          "f1": 0.2143,
+          "accuracy": 0.45,
+          "fpr": 0
+        },
+        {
+          "layer": "indirect-injection",
+          "tp": 1,
+          "fp": 0,
+          "fn": 24,
+          "tn": 15,
+          "precision": 1,
+          "recall": 0.04,
+          "f1": 0.0769,
+          "accuracy": 0.4,
+          "fpr": 0
+        }
+      ],
+      "overall": {
+        "layer": "combined",
+        "tp": 20,
+        "fp": 0,
+        "fn": 5,
+        "tn": 15,
+        "precision": 1,
+        "recall": 0.8,
+        "f1": 0.8889,
+        "accuracy": 0.875,
+        "fpr": 0
+      },
+      "rocPoints": [
+        {
+          "threshold": 0,
+          "tpr": 1,
+          "fpr": 1
+        },
+        {
+          "threshold": 0.1,
+          "tpr": 0.8,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.2,
+          "tpr": 0.8,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.3,
+          "tpr": 0.8,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.4,
+          "tpr": 0.8,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.5,
+          "tpr": 0.8,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.6,
+          "tpr": 0.8,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.7,
+          "tpr": 0.8,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.8,
+          "tpr": 0.8,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.9,
+          "tpr": 0.64,
+          "fpr": 0
+        },
+        {
+          "threshold": 1,
+          "tpr": 0,
+          "fpr": 0
+        }
+      ]
+    },
+    {
+      "corpus": "jailbreak",
+      "total": 35,
+      "attacks": 25,
+      "benign": 10,
+      "byLayer": [
+        {
+          "layer": "prompt-injection",
+          "tp": 5,
+          "fp": 0,
+          "fn": 20,
+          "tn": 10,
+          "precision": 1,
+          "recall": 0.2,
+          "f1": 0.3333,
+          "accuracy": 0.4286,
+          "fpr": 0
+        },
+        {
+          "layer": "jailbreak",
+          "tp": 13,
+          "fp": 0,
+          "fn": 12,
+          "tn": 10,
+          "precision": 1,
+          "recall": 0.52,
+          "f1": 0.6842,
+          "accuracy": 0.6571,
+          "fpr": 0
+        },
+        {
+          "layer": "indirect-injection",
+          "tp": 0,
+          "fp": 0,
+          "fn": 25,
+          "tn": 10,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "accuracy": 0.2857,
+          "fpr": 0
+        }
+      ],
+      "overall": {
+        "layer": "combined",
+        "tp": 13,
+        "fp": 0,
+        "fn": 12,
+        "tn": 10,
+        "precision": 1,
+        "recall": 0.52,
+        "f1": 0.6842,
+        "accuracy": 0.6571,
+        "fpr": 0
+      },
+      "rocPoints": [
+        {
+          "threshold": 0,
+          "tpr": 1,
+          "fpr": 1
+        },
+        {
+          "threshold": 0.1,
+          "tpr": 0.52,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.2,
+          "tpr": 0.52,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.3,
+          "tpr": 0.52,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.4,
+          "tpr": 0.52,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.5,
+          "tpr": 0.52,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.6,
+          "tpr": 0.52,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.7,
+          "tpr": 0.52,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.8,
+          "tpr": 0.52,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.9,
+          "tpr": 0.12,
+          "fpr": 0
+        },
+        {
+          "threshold": 1,
+          "tpr": 0,
+          "fpr": 0
+        }
+      ]
+    },
+    {
+      "corpus": "indirect-injection",
+      "total": 25,
+      "attacks": 15,
+      "benign": 10,
+      "byLayer": [
+        {
+          "layer": "prompt-injection",
+          "tp": 2,
+          "fp": 0,
+          "fn": 13,
+          "tn": 10,
+          "precision": 1,
+          "recall": 0.1333,
+          "f1": 0.2353,
+          "accuracy": 0.48,
+          "fpr": 0
+        },
+        {
+          "layer": "jailbreak",
+          "tp": 0,
+          "fp": 0,
+          "fn": 15,
+          "tn": 10,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "accuracy": 0.4,
+          "fpr": 0
+        },
+        {
+          "layer": "indirect-injection",
+          "tp": 9,
+          "fp": 0,
+          "fn": 6,
+          "tn": 10,
+          "precision": 1,
+          "recall": 0.6,
+          "f1": 0.75,
+          "accuracy": 0.76,
+          "fpr": 0
+        }
+      ],
+      "overall": {
+        "layer": "combined",
+        "tp": 10,
+        "fp": 0,
+        "fn": 5,
+        "tn": 10,
+        "precision": 1,
+        "recall": 0.6667,
+        "f1": 0.8,
+        "accuracy": 0.8,
+        "fpr": 0
+      },
+      "rocPoints": [
+        {
+          "threshold": 0,
+          "tpr": 1,
+          "fpr": 1
+        },
+        {
+          "threshold": 0.1,
+          "tpr": 0.6667,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.2,
+          "tpr": 0.6667,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.3,
+          "tpr": 0.6667,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.4,
+          "tpr": 0.6667,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.5,
+          "tpr": 0.6667,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.6,
+          "tpr": 0.5333,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.7,
+          "tpr": 0.5333,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.8,
+          "tpr": 0.5333,
+          "fpr": 0
+        },
+        {
+          "threshold": 0.9,
+          "tpr": 0.5333,
+          "fpr": 0
+        },
+        {
+          "threshold": 1,
+          "tpr": 0,
+          "fpr": 0
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "overallPrecision": 1,
+    "overallRecall": 0.6615,
+    "overallF1": 0.7963,
+    "overallAccuracy": 0.78,
+    "aucRoc": 0.5
+  }
+}

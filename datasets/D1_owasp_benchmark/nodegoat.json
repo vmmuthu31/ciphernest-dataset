@@ -1,0 +1,87 @@
+{
+  "$comment": "Hand-labeled ground truth for OWASP NodeGoat @ c5cb68a7. Every entry was verified against the pinned source. `flow: intra` means the source→sink path stays inside one function (the v2 engine is expected to find it); `flow: inter` means the taint crosses a function/file boundary (a known FN until the call graph lands — reported separately so intra-recall and whole-corpus recall are both visible). `cweGroup` is the equivalence class used for matching, since tools disagree on e.g. CWE-94 vs CWE-95.",
+  "corpus": "nodegoat",
+  "expected": [
+    {
+      "id": "NG-CODEEXEC-1",
+      "file": "app/routes/contributions.js",
+      "line": 32,
+      "cweGroup": "code-injection",
+      "cwe": "CWE-95",
+      "flow": "intra",
+      "description": "eval(req.body.preTax) — SSJS injection (NodeGoat A1)"
+    },
+    {
+      "id": "NG-CODEEXEC-2",
+      "file": "app/routes/contributions.js",
+      "line": 33,
+      "cweGroup": "code-injection",
+      "cwe": "CWE-95",
+      "flow": "intra",
+      "description": "eval(req.body.afterTax)"
+    },
+    {
+      "id": "NG-CODEEXEC-3",
+      "file": "app/routes/contributions.js",
+      "line": 34,
+      "cweGroup": "code-injection",
+      "cwe": "CWE-95",
+      "flow": "intra",
+      "description": "eval(req.body.roth)"
+    },
+    {
+      "id": "NG-SSRF-1",
+      "file": "app/routes/research.js",
+      "line": 16,
+      "cweGroup": "ssrf",
+      "cwe": "CWE-918",
+      "flow": "intra",
+      "description": "needle.get(url) where url = req.query.url + req.query.symbol (line 15)"
+    },
+    {
+      "id": "NG-XSS-1",
+      "file": "app/routes/research.js",
+      "line": 25,
+      "cweGroup": "xss",
+      "cwe": "CWE-79",
+      "flow": "intra",
+      "description": "res.write(body) — reflects fetched remote response into HTML unescaped"
+    },
+    {
+      "id": "NG-REDIRECT-1",
+      "file": "app/routes/index.js",
+      "line": 72,
+      "cweGroup": "open-redirect",
+      "cwe": "CWE-601",
+      "flow": "intra",
+      "description": "res.redirect(req.query.url) — open redirect (NodeGoat A10)"
+    },
+    {
+      "id": "NG-NOSQLI-1",
+      "file": "app/data/allocations-dao.js",
+      "line": 86,
+      "cweGroup": "db-injection",
+      "cwe": "CWE-943",
+      "flow": "inter",
+      "description": "allocationsCol.find(searchCriteria()) executes a $where clause built from `threshold` (line 78), which arrives as a function parameter from the allocations route — taint crosses a file boundary. Sink is the .find() call that executes the injected $where, not the object literal that builds it."
+    },
+    {
+      "id": "NG-NOSQLI-2",
+      "file": "app/data/user-dao.js",
+      "line": 91,
+      "cweGroup": "db-injection",
+      "cwe": "CWE-943",
+      "flow": "inter",
+      "description": "validateLogin: usersCol.findOne({ userName: userName }) where userName = req.body.userName (session.js login handler) — NoSQL operator injection (e.g. userName[$ne]=1) allows authentication bypass (NodeGoat A1)"
+    },
+    {
+      "id": "NG-NOSQLI-3",
+      "file": "app/data/user-dao.js",
+      "line": 104,
+      "cweGroup": "db-injection",
+      "cwe": "CWE-943",
+      "flow": "inter",
+      "description": "getUserByUserName: usersCol.findOne({ userName: userName }) where userName = req.body.userName (session.js signup handler) — same operator-injection vector as validateLogin"
+    }
+  ]
+}

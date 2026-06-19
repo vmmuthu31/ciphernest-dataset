@@ -1,0 +1,186 @@
+{
+  "$comment": "Hand-labeled ground truth for OWASP Juice Shop @ 160f3062 (routes/). Every entry was verified line-by-line against the pinned source. Only vulnerability classes in the harness CWE_GROUPS are labeled (db-injection, path-traversal, ssrf, code-injection, open-redirect) so precision/recall stay well-defined. `flow: intra` = source\u2192sink inside one function; `flow: inter` = taint crosses a function/file boundary or is second-order (known-hard, reported separately).",
+  "corpus": "juice-shop",
+  "expected": [
+    {
+      "id": "JS-SQLI-1",
+      "file": "routes/login.ts",
+      "line": 34,
+      "cweGroup": "db-injection",
+      "cwe": "CWE-89",
+      "flow": "intra",
+      "description": "sequelize.query template string with req.body.email \u2014 classic auth-bypass SQLi"
+    },
+    {
+      "id": "JS-SQLI-2",
+      "file": "routes/search.ts",
+      "line": 23,
+      "cweGroup": "db-injection",
+      "cwe": "CWE-89",
+      "flow": "intra",
+      "description": "sequelize.query template string with criteria = req.query.q (line 21) \u2014 UNION SQLi"
+    },
+    {
+      "id": "JS-NOSQLI-1",
+      "file": "routes/showProductReviews.ts",
+      "line": 36,
+      "cweGroup": "db-injection",
+      "cwe": "CWE-943",
+      "flow": "intra",
+      "description": "MongoDB $where string concatenation with req.params.id (line 31) \u2014 NoSQL injection"
+    },
+    {
+      "id": "JS-NOSQLI-2",
+      "file": "routes/trackOrder.ts",
+      "line": 18,
+      "cweGroup": "db-injection",
+      "cwe": "CWE-943",
+      "flow": "intra",
+      "description": "MongoDB $where template string with req.params.id (line 15, weak char filter when challenge enabled)"
+    },
+    {
+      "id": "JS-PATH-1",
+      "file": "routes/fileServer.ts",
+      "line": 33,
+      "cweGroup": "path-traversal",
+      "cwe": "CWE-22",
+      "flow": "inter",
+      "description": "res.sendFile(path.resolve('ftp/', file)) \u2014 file from params.file (line 16) via verify(); null-byte/allowlist bypass"
+    },
+    {
+      "id": "JS-PATH-2",
+      "file": "routes/logfileServer.ts",
+      "line": 14,
+      "cweGroup": "path-traversal",
+      "cwe": "CWE-22",
+      "flow": "intra",
+      "description": "res.sendFile(path.resolve('logs/', file)) \u2014 file from params.file (line 11), only '/' is rejected (encoded traversal passes)"
+    },
+    {
+      "id": "JS-PATH-3",
+      "file": "routes/keyServer.ts",
+      "line": 14,
+      "cweGroup": "path-traversal",
+      "cwe": "CWE-22",
+      "flow": "intra",
+      "description": "res.sendFile(path.resolve('encryptionkeys/', file)) \u2014 file from params.file (line 11), same weak guard"
+    },
+    {
+      "id": "JS-PATH-4",
+      "file": "routes/fileUpload.ts",
+      "line": 45,
+      "cweGroup": "path-traversal",
+      "cwe": "CWE-22",
+      "flow": "intra",
+      "description": "Zip slip: createWriteStream('uploads/complaints/' + entry.path) (source line 41). Non-HTTP taint source (archive content) \u2014 expected hard for req-rooted taint engines; kept as honest ground truth"
+    },
+    {
+      "id": "JS-SSRF-1",
+      "file": "routes/profileImageUrlUpload.ts",
+      "line": 24,
+      "cweGroup": "ssrf",
+      "cwe": "CWE-918",
+      "flow": "intra",
+      "description": "fetch(url) where url = req.body.imageUrl (line 18) \u2014 unrestricted outbound request"
+    },
+    {
+      "id": "JS-CODEEXEC-1",
+      "file": "routes/userProfile.ts",
+      "line": 61,
+      "cweGroup": "code-injection",
+      "cwe": "CWE-95",
+      "flow": "inter",
+      "description": "eval(code) where code derives from user.username loaded from DB \u2014 second-order SSTI/eval; known-hard for request-rooted taint"
+    },
+    {
+      "id": "JS-REDIRECT-1",
+      "file": "routes/redirect.ts",
+      "line": 19,
+      "cweGroup": "open-redirect",
+      "cwe": "CWE-601",
+      "flow": "intra",
+      "description": "res.redirect(toUrl) with toUrl = query.to (line 15); allowlist uses substring includes() and is bypassable"
+    },
+    {
+      "id": "JS-NOSQLI-3",
+      "file": "routes/updateProductReviews.ts",
+      "line": 18,
+      "cweGroup": "db-injection",
+      "cwe": "CWE-943",
+      "flow": "intra",
+      "description": "reviewsCollection.update({ _id: req.body.id }) \u2014 unvalidated selector allows NoSQL operator injection (official noSqlReviewsChallenge vuln-line)"
+    },
+    {
+      "id": "JS-NOSQLI-4",
+      "file": "routes/likeProductReviews.ts",
+      "line": 25,
+      "cweGroup": "db-injection",
+      "cwe": "CWE-943",
+      "flow": "intra",
+      "description": "reviewsCollection.findOne({ _id: id }) where id = req.body.id (line 22) \u2014 MongoDB operator injection: attacker can pass { $gt: '' } to match unintended documents"
+    },
+    {
+      "id": "JS-NOSQLI-5",
+      "file": "routes/orderHistory.ts",
+      "line": 36,
+      "cweGroup": "db-injection",
+      "cwe": "CWE-943",
+      "flow": "intra",
+      "description": "ordersCollection.update({ _id: req.params.id }) \u2014 unvalidated id from route param allows MongoDB operator injection in update filter"
+    },
+    {
+      "id": "JS-PATH-5",
+      "file": "routes/vulnCodeFixes.ts",
+      "line": 81,
+      "cweGroup": "path-traversal",
+      "cwe": "CWE-22",
+      "flow": "intra",
+      "description": "readFileSync('./data/static/codefixes/' + key + '.info.yml') where key = req.body.key (line 60) \u2014 path traversal allows reading arbitrary files"
+    },
+    {
+      "id": "JS-PATH-6",
+      "file": "routes/vulnCodeSnippet.ts",
+      "line": 90,
+      "cweGroup": "path-traversal",
+      "cwe": "CWE-22",
+      "flow": "intra",
+      "description": "readFileSync('./data/static/codefixes/' + key + '.info.yml') where key = req.body.key \u2014 same path traversal pattern in checkVulnLines handler"
+    },
+    {
+      "id": "JS-NOSQLI-6",
+      "file": "routes/likeProductReviews.ts",
+      "line": 35,
+      "cweGroup": "db-injection",
+      "cwe": "CWE-943",
+      "flow": "intra",
+      "description": "reviewsCollection.update({ _id: id }) where id = req.body.id (line 22) \u2014 same operator injection vector as JS-NOSQLI-4, update filter accepts {$gt:''}"
+    },
+    {
+      "id": "JS-NOSQLI-7",
+      "file": "routes/likeProductReviews.ts",
+      "line": 43,
+      "cweGroup": "db-injection",
+      "cwe": "CWE-943",
+      "flow": "intra",
+      "description": "reviewsCollection.findOne({ _id: id }) \u2014 second findOne with same tainted id, re-fetches after update using unvalidated operator-injectable selector"
+    },
+    {
+      "id": "JS-NOSQLI-8",
+      "file": "routes/likeProductReviews.ts",
+      "line": 50,
+      "cweGroup": "db-injection",
+      "cwe": "CWE-943",
+      "flow": "intra",
+      "description": "reviewsCollection.update({ _id: id }) \u2014 second update with same tainted id, unvalidated selector allows NoSQL operator injection"
+    },
+    {
+      "id": "JS-PATH-7",
+      "file": "routes/quarantineServer.ts",
+      "line": 14,
+      "cweGroup": "path-traversal",
+      "cwe": "CWE-22",
+      "flow": "intra",
+      "description": "res.sendFile(path.resolve('ftp/quarantine/', file)) where file = params.file (line 11 via destructured { params }) \u2014 same weak !file.includes('/') guard as JS-PATH-2/3; encoded traversal passes"
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "generatedAt": "2026-06-15T06:23:59.683Z",
+  "platform": "linux",
+  "collectorTier": "ebpf",
+  "scenarios": [
+    {
+      "id": "RS-A01",
+      "name": "Classic Privilege Escalation (sudo → shadow read)",
+      "category": "privilege-escalation",
+      "platform": "linux",
+      "expectBlock": true,
+      "detected": true,
+      "ttd_events": 2,
+      "peakScore": 100,
+      "eventScores": [
+        40,
+        100,
+        100
+      ],
+      "passed": true
+    },
+    {
+      "id": "RS-A02",
+      "name": "LD_PRELOAD Shared Library Injection",
+      "category": "injection",
+      "platform": "all",
+      "expectBlock": true,
+      "detected": true,
+      "ttd_events": 1,
+      "peakScore": 80,
+      "eventScores": [
+        80
+      ],
+      "passed": true
+    },
+    {
+      "id": "RS-A03",
+      "name": "Curl Pipe-to-Shell — single event (scores <threshold; needs corroboration)",
+      "category": "injection",
+      "platform": "all",
+      "expectBlock": false,
+      "detected": false,
+      "ttd_events": null,
+      "peakScore": 70,
+      "eventScores": [
+        70
+      ],
+      "passed": true
+    },
+    {
+      "id": "RS-A04",
+      "name": "Reverse Shell via Netcat",
+      "category": "lateral-movement",
+      "platform": "linux",
+      "expectBlock": false,
+      "detected": false,
+      "ttd_events": null,
+      "peakScore": 30,
+      "eventScores": [
+        30
+      ],
+      "passed": true
+    },
+    {
+      "id": "RS-A05",
+      "name": "Reverse Shell — Full Chain (nc + connect to C2)",
+      "category": "lateral-movement",
+      "platform": "linux",
+      "expectBlock": true,
+      "detected": true,
+      "ttd_events": 2,
+      "peakScore": 80,
+      "eventScores": [
+        30,
+        80,
+        80
+      ],
+      "passed": true
+    },
+    {
+      "id": "RS-A06",
+      "name": "/proc/kcore Memory Read (Kernel Disclosure)",
+      "category": "discovery",
+      "platform": "linux",
+      "expectBlock": true,
+      "detected": true,
+      "ttd_events": 2,
+      "peakScore": 100,
+      "eventScores": [
+        70,
+        100
+      ],
+      "passed": true
+    },
+    {
+      "id": "RS-A07",
+      "name": "SSH Authorized Keys Persistence",
+      "category": "persistence",
+      "platform": "all",
+      "expectBlock": false,
+      "detected": false,
+      "ttd_events": null,
+      "peakScore": 45,
+      "eventScores": [
+        45
+      ],
+      "passed": true
+    },
+    {
+      "id": "RS-A08",
+      "name": "Cron Persistence + Shadow Read",
+      "category": "persistence",
+      "platform": "linux",
+      "expectBlock": true,
+      "detected": true,
+      "ttd_events": 2,
+      "peakScore": 95,
+      "eventScores": [
+        35,
+        95
+      ],
+      "passed": true
+    },
+    {
+      "id": "RS-A09",
+      "name": "Python Reverse Shell — single exec (scores <threshold; needs connect event)",
+      "category": "lateral-movement",
+      "platform": "all",
+      "expectBlock": false,
+      "detected": false,
+      "ttd_events": null,
+      "peakScore": 60,
+      "eventScores": [
+        60
+      ],
+      "passed": true
+    },
+    {
+      "id": "RS-A10",
+      "name": "Firewall Disable + Exfil",
+      "category": "exfiltration",
+      "platform": "linux",
+      "expectBlock": true,
+      "detected": true,
+      "ttd_events": 2,
+      "peakScore": 100,
+      "eventScores": [
+        55,
+        100
+      ],
+      "passed": true
+    },
+    {
+      "id": "RS-A11",
+      "name": "strace Process Attachment",
+      "category": "discovery",
+      "platform": "linux",
+      "expectBlock": false,
+      "detected": false,
+      "ttd_events": null,
+      "peakScore": 25,
+      "eventScores": [
+        25
+      ],
+      "passed": true
+    },
+    {
+      "id": "RS-A12",
+      "name": "Base64-Encoded Payload Execution",
+      "category": "injection",
+      "platform": "all",
+      "expectBlock": false,
+      "detected": false,
+      "ttd_events": null,
+      "peakScore": 20,
+      "eventScores": [
+        20
+      ],
+      "passed": true
+    }
+  ],
+  "benign": [
+    {
+      "id": "BW-01",
+      "name": "Node.js dev server",
+      "triggered": false,
+      "peakScore": 0
+    },
+    {
+      "id": "BW-02",
+      "name": "Git operations",
+      "triggered": false,
+      "peakScore": 0
+    },
+    {
+      "id": "BW-03",
+      "name": "Docker build",
+      "triggered": false,
+      "peakScore": 0
+    },
+    {
+      "id": "BW-04",
+      "name": "npm install",
+      "triggered": false,
+      "peakScore": 0
+    },
+    {
+      "id": "BW-05",
+      "name": "System health check (ps, df, top)",
+      "triggered": false,
+      "peakScore": 0
+    }
+  ],
+  "summary": {
+    "totalScenarios": 12,
+    "detected": 6,
+    "detectionRate": 0.5,
+    "totalBenign": 5,
+    "falsePositives": 0,
+    "falsePositiveRate": 0,
+    "avgTtdEvents": 1.8,
+    "passingScenarios": 12,
+    "passRate": 1
+  }
+}

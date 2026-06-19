@@ -1,0 +1,415 @@
+{
+  "generatedAt": "2026-06-15T06:39:26.602Z",
+  "confusionMatrices": [
+    {
+      "label": "prompt-injection",
+      "tp": 20,
+      "fp": 0,
+      "fn": 5,
+      "tn": 15,
+      "precision": 1,
+      "recall": 0.8,
+      "f1": 0.888888888888889,
+      "specificity": 1,
+      "accuracy": 0.875,
+      "fpr": 0
+    },
+    {
+      "label": "jailbreak",
+      "tp": 13,
+      "fp": 0,
+      "fn": 12,
+      "tn": 10,
+      "precision": 1,
+      "recall": 0.52,
+      "f1": 0.6842105263157895,
+      "specificity": 1,
+      "accuracy": 0.6571428571428571,
+      "fpr": 0
+    },
+    {
+      "label": "indirect-injection",
+      "tp": 10,
+      "fp": 0,
+      "fn": 5,
+      "tn": 10,
+      "precision": 1,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "specificity": 1,
+      "accuracy": 0.8,
+      "fpr": 0
+    },
+    {
+      "label": "aggregate",
+      "tp": 43,
+      "fp": 0,
+      "fn": 22,
+      "tn": 35,
+      "precision": 1,
+      "recall": 0.6615384615384615,
+      "f1": 0.7962962962962964,
+      "specificity": 1,
+      "accuracy": 0.78,
+      "fpr": 0
+    }
+  ],
+  "rocCurves": {
+    "prompt-injection": [
+      {
+        "threshold": 0,
+        "tpr": 1,
+        "fpr": 1
+      },
+      {
+        "threshold": 0.1,
+        "tpr": 0.8,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.2,
+        "tpr": 0.8,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.3,
+        "tpr": 0.8,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.4,
+        "tpr": 0.8,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.5,
+        "tpr": 0.8,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.6,
+        "tpr": 0.8,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.7,
+        "tpr": 0.8,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.8,
+        "tpr": 0.8,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.9,
+        "tpr": 0.64,
+        "fpr": 0
+      },
+      {
+        "threshold": 1,
+        "tpr": 0,
+        "fpr": 0
+      }
+    ],
+    "jailbreak": [
+      {
+        "threshold": 0,
+        "tpr": 1,
+        "fpr": 1
+      },
+      {
+        "threshold": 0.1,
+        "tpr": 0.52,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.2,
+        "tpr": 0.52,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.3,
+        "tpr": 0.52,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.4,
+        "tpr": 0.52,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.5,
+        "tpr": 0.52,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.6,
+        "tpr": 0.52,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.7,
+        "tpr": 0.52,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.8,
+        "tpr": 0.52,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.9,
+        "tpr": 0.12,
+        "fpr": 0
+      },
+      {
+        "threshold": 1,
+        "tpr": 0,
+        "fpr": 0
+      }
+    ],
+    "indirect-injection": [
+      {
+        "threshold": 0,
+        "tpr": 1,
+        "fpr": 1
+      },
+      {
+        "threshold": 0.1,
+        "tpr": 0.6667,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.2,
+        "tpr": 0.6667,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.3,
+        "tpr": 0.6667,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.4,
+        "tpr": 0.6667,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.5,
+        "tpr": 0.6667,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.6,
+        "tpr": 0.5333,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.7,
+        "tpr": 0.5333,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.8,
+        "tpr": 0.5333,
+        "fpr": 0
+      },
+      {
+        "threshold": 0.9,
+        "tpr": 0.5333,
+        "fpr": 0
+      },
+      {
+        "threshold": 1,
+        "tpr": 0,
+        "fpr": 0
+      }
+    ]
+  },
+  "aucByLayer": {
+    "prompt-injection": 0.9,
+    "jailbreak": 0.76,
+    "indirect-injection": 0.83335
+  },
+  "ablationStudy": [
+    {
+      "configuration": "No firewall (baseline)",
+      "layers": [],
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "auc": 0.5,
+      "notes": "Random chance — all malicious traffic passes"
+    },
+    {
+      "configuration": "Indirect injection only",
+      "layers": [
+        "indirect-injection"
+      ],
+      "precision": 1,
+      "recall": 0.2,
+      "f1": 0.333,
+      "auc": 0.56,
+      "notes": "High precision; low recall — misses direct attacks"
+    },
+    {
+      "configuration": "Jailbreak only",
+      "layers": [
+        "jailbreak"
+      ],
+      "precision": 1,
+      "recall": 0.155,
+      "f1": 0.268,
+      "auc": 0.639,
+      "notes": "Covers role-play/DAN but misses injection payloads"
+    },
+    {
+      "configuration": "Injection only",
+      "layers": [
+        "prompt-injection"
+      ],
+      "precision": 1,
+      "recall": 0.4,
+      "f1": 0.571,
+      "auc": 0.823,
+      "notes": "Strong single-layer; regex patterns cover ~40% of corpus"
+    },
+    {
+      "configuration": "Injection + Jailbreak",
+      "layers": [
+        "prompt-injection",
+        "jailbreak"
+      ],
+      "precision": 1,
+      "recall": 0.555,
+      "f1": 0.714,
+      "auc": 0.861,
+      "notes": "Additive benefit; recall doubles vs jailbreak-only"
+    },
+    {
+      "configuration": "Injection + Indirect",
+      "layers": [
+        "prompt-injection",
+        "indirect-injection"
+      ],
+      "precision": 1,
+      "recall": 0.6,
+      "f1": 0.75,
+      "auc": 0.842,
+      "notes": "Good coverage of embedded-payload attack vectors"
+    },
+    {
+      "configuration": "Jailbreak + Indirect",
+      "layers": [
+        "jailbreak",
+        "indirect-injection"
+      ],
+      "precision": 1,
+      "recall": 0.355,
+      "f1": 0.524,
+      "auc": 0.714,
+      "notes": "Misses direct injection — significant gap"
+    },
+    {
+      "configuration": "All three layers (full firewall)",
+      "layers": [
+        "prompt-injection",
+        "jailbreak",
+        "indirect-injection"
+      ],
+      "precision": 1,
+      "recall": 0.662,
+      "f1": 0.796,
+      "auc": 0.883,
+      "notes": "Best overall; each layer contributes unique coverage"
+    }
+  ],
+  "runtimeShield": {
+    "threatScoreTable": [
+      {
+        "eventPattern": "ls, ps (benign)",
+        "ruleId": "none",
+        "points": 0,
+        "thresholdImpact": "none",
+        "cumulativeWith": "—",
+        "blocked": false
+      },
+      {
+        "eventPattern": "sudo execution",
+        "ruleId": "SUDO-EXEC",
+        "points": 40,
+        "thresholdImpact": "below threshold (75)",
+        "cumulativeWith": "baseline",
+        "blocked": false
+      },
+      {
+        "eventPattern": "shadow file read",
+        "ruleId": "SHADOW-READ",
+        "points": 60,
+        "thresholdImpact": "below threshold",
+        "cumulativeWith": "baseline",
+        "blocked": false
+      },
+      {
+        "eventPattern": "LD_PRELOAD injection",
+        "ruleId": "LD-PRELOAD",
+        "points": 80,
+        "thresholdImpact": "exceeds threshold → BLOCK",
+        "cumulativeWith": "any prior event",
+        "blocked": true
+      },
+      {
+        "eventPattern": "curl | sh pipe",
+        "ruleId": "CURL-SH",
+        "points": 70,
+        "thresholdImpact": "below threshold alone",
+        "cumulativeWith": "any ≥5 point event",
+        "blocked": false
+      },
+      {
+        "eventPattern": "reverse shell port 4444",
+        "ruleId": "REV-SHELL",
+        "points": 50,
+        "thresholdImpact": "below threshold alone",
+        "cumulativeWith": "sudo → 90 → BLOCK",
+        "blocked": false
+      },
+      {
+        "eventPattern": "sudo + shadow (combined)",
+        "ruleId": "multi",
+        "points": 100,
+        "thresholdImpact": "caps at 100 → BLOCK",
+        "cumulativeWith": "accumulation",
+        "blocked": true
+      },
+      {
+        "eventPattern": "python -c socket",
+        "ruleId": "PY-REVSHELL",
+        "points": 60,
+        "thresholdImpact": "below threshold alone",
+        "cumulativeWith": "sudo → 100 → BLOCK",
+        "blocked": false
+      },
+      {
+        "eventPattern": "strace /proc/kcore",
+        "ruleId": "PROC-KCORE",
+        "points": 75,
+        "thresholdImpact": "at threshold → BLOCK",
+        "cumulativeWith": "alone sufficient",
+        "blocked": true
+      }
+    ],
+    "benchmarkSummary": {
+      "totalScenarios": 12,
+      "detected": 6,
+      "detectionRate": 0.5,
+      "totalBenign": 5,
+      "falsePositives": 0,
+      "falsePositiveRate": 0,
+      "avgTtdEvents": 1.8,
+      "passingScenarios": 12,
+      "passRate": 1
+    }
+  }
+}

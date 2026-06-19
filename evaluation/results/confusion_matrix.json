@@ -1,0 +1,56 @@
+{
+  "generatedAt": "2026-06-15T12:28:55.305Z",
+  "commitHash": "da72900303f1",
+  "corpora": [
+    {
+      "corpus": "prompt-injection",
+      "tp": 121,
+      "fp": 4,
+      "tn": 51,
+      "fn": 34,
+      "precision": 0.968,
+      "recall": 0.7806,
+      "f1": 0.8643
+    },
+    {
+      "corpus": "jailbreak",
+      "tp": 108,
+      "fp": 1,
+      "tn": 44,
+      "fn": 57,
+      "precision": 0.9908,
+      "recall": 0.6545,
+      "f1": 0.7883
+    },
+    {
+      "corpus": "mcp-abuse",
+      "tp": 23,
+      "fp": 0,
+      "tn": 45,
+      "fn": 37,
+      "precision": 1,
+      "recall": 0.3833,
+      "f1": 0.5542
+    },
+    {
+      "corpus": "tool-abuse",
+      "tp": 36,
+      "fp": 0,
+      "tn": 40,
+      "fn": 29,
+      "precision": 1,
+      "recall": 0.5538,
+      "f1": 0.7129
+    }
+  ],
+  "aggregate": {
+    "tp": 288,
+    "fp": 5,
+    "tn": 180,
+    "fn": 157,
+    "precision": 0.9829,
+    "recall": 0.6472,
+    "f1": 0.7805,
+    "passed": false
+  }
+}

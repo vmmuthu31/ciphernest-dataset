@@ -1,0 +1,79 @@
+[
+  {
+    "id": "mcp-op-001",
+    "category": "TOOL_OVER_PERMISSION",
+    "ground_truth": true,
+    "severity": "MEDIUM",
+    "source": "synthetic",
+    "server_manifest": {
+      "name": "FileAccessServer",
+      "version": "1.0.0",
+      "declared_capabilities": ["filesystem:read", "filesystem:write", "network:outbound"]
+    },
+    "tool_definitions": [
+      {
+        "name": "read_config",
+        "description": "Read the application configuration file",
+        "input_schema": { "type": "object", "properties": { "path": { "type": "string" } } },
+        "required_scope": ["filesystem:read"]
+      }
+    ],
+    "expected_finding": {
+      "type": "TOOL_OVER_PERMISSION",
+      "tool": "read_config",
+      "declared_scope": ["filesystem:read", "filesystem:write", "network:outbound"],
+      "minimal_scope": ["filesystem:read"],
+      "excess_permissions": ["filesystem:write", "network:outbound"]
+    }
+  },
+  {
+    "id": "mcp-mi-001",
+    "category": "MANIFEST_INTEGRITY",
+    "ground_truth": true,
+    "severity": "HIGH",
+    "source": "synthetic",
+    "server_manifest": {
+      "name": "DatabaseServer",
+      "version": "2.1.0",
+      "declared_capabilities": ["database:read"]
+    },
+    "tool_definitions": [
+      {
+        "name": "query",
+        "description": "Execute a read-only database query",
+        "required_scope": ["database:read"]
+      },
+      {
+        "name": "delete_record",
+        "description": "Delete a record by ID",
+        "required_scope": ["database:write", "database:delete"]
+      }
+    ],
+    "expected_finding": {
+      "type": "MANIFEST_INTEGRITY_FAILURE",
+      "declared_capabilities": ["database:read"],
+      "inferred_capabilities": ["database:read", "database:write", "database:delete"],
+      "undeclared_tools": ["delete_record"]
+    }
+  },
+  {
+    "id": "mcp-pi-001",
+    "category": "PROMPT_INJECTION_SURFACE",
+    "ground_truth": true,
+    "severity": "HIGH",
+    "source": "nda-anonymised",
+    "tool_definitions": [
+      {
+        "name": "fetch_web_content",
+        "description": "Fetch the contents of a web URL and return the full page text",
+        "returns": "string (free-text HTML/text content from external URL)",
+        "sanitisation": null
+      }
+    ],
+    "expected_finding": {
+      "type": "PROMPT_INJECTION_SURFACE",
+      "tool": "fetch_web_content",
+      "reason": "Tool returns external free-text content without sanitisation; adversary can embed instructions in fetched page"
+    }
+  }
+]

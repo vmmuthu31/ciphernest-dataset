@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this dataset or code, please cite it as below."
+type: software
+title: "CipherNest Evaluation Dataset and Replication Package"
+abstract: >
+  Datasets, evaluation scripts, benchmark results, and statistical analysis code
+  accompanying the paper "CipherNest: An AI-Native Application Security Platform
+  for Securing Agentic Applications and MCP Ecosystems."
+authors:
+  - family-names: Vairamuthu
+    given-names: M.
+    affiliation: "Jaya Engineering College, Tamil Nadu, India"
+    email: vairamuthu.cse@jec.ac.in
+  - family-names: "Chandra J"
+    given-names: "Lin Eby"
+    affiliation: "Jaya Engineering College, Tamil Nadu, India"
+    email: linebychandra.cse@jec.ac.in
+repository-code: "https://github.com/vmmuthu31/ciphernest-dataset"
+doi: "10.5281/zenodo.xxxxxxx"
+version: "1.0.0"
+date-released: "2025-06-19"
+license: MIT
+keywords:
+  - AI security
+  - agentic AI
+  - MCP security
+  - prompt injection
+  - attack graph
+  - runtime monitoring
+  - deception engine
+  - AISPM
+  - OWASP LLM Top 10
+  - NIST AI RMF
+preferred-citation:
+  type: article
+  title: >
+    CipherNest: An AI-Native Application Security Platform for Securing
+    Agentic Applications and MCP Ecosystems
+  authors:
+    - family-names: Vairamuthu
+      given-names: M.
+    - family-names: "Chandra J"
+      given-names: "Lin Eby"
+  year: 2025
+  institution:
+    name: "Jaya Engineering College"
